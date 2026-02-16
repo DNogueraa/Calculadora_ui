@@ -12,12 +12,12 @@ class UiController:
         self.display = loadUI.findChild(QWidget, "display")
         self.displaySalida = Display(self.display)
         self.btns_grip = loadUI.findChild(QWidget, "btns_grip")
-        self.keyboard = Keyboard(self.btns_grip, self.accionesBotones)
+        self.keyboard = Keyboard(self.btns_grip, self.accionesBotonesDigitos)
 
 
 
 
-    def accionesBotones(self, indice):
+    def accionesBotonesDigitos(self, indice):
         self.displaySalida.updateDisplay(str(indice))
 
 
