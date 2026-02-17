@@ -8,6 +8,7 @@ class Display(QObject):
         super().__init__()
         self.widgetRaiz = raiz
         self.salida = self.widgetRaiz.findChild(QPlainTextEdit, "TvSalida")
+        self.operacion = []
 
         if not self.salida:
             raise RuntimeError("No se encontró el QPlainTextEdit 'TvSalida' en la UI")
@@ -30,10 +31,11 @@ class Display(QObject):
     '''
 
     def resetDisplay(self):
-        texto = self.salida.toPlainText().strip()
-        if texto == "":
-            self.salida.setPlainText("0")
-            self._cursor_al_final()
+        #texto = self.salida.toPlainText().strip()
+        #if texto == "":
+        self.salida.setPlainText("0")
+        self._cursor_al_final()
+        self.limpiarOperacion()
 
     '''
     Actualizamos los digitos que hay en la pantalla
@@ -45,10 +47,33 @@ class Display(QObject):
 
         actual = self.salida.toPlainText().replace("\n", "").replace("\r", "")
 
-        # Si está en "0", reemplaza; si no, concatena
-        if actual.strip() == "0":
+        if actual.strip() == "0" and element != ",":
             self.salida.setPlainText(element)
+
+        elif (actual.strip == "0" or None) and element == ",":
+            self.operacion.append("0")
         else:
             self.salida.setPlainText(actual + element)
 
+        self.digitToMemory(element)
         self._cursor_al_final()
+
+    def getOperacion(self):
+        strResultado = "".join(self.operacion)
+        self.limpiarOperacion()
+        self.resetDisplay()
+        return strResultado
+
+    def limpiarOperacion(self):
+        self.operacion.clear()
+
+    def digitToMemory(self, element : str):
+        if element == "x":
+            self.operacion.append("*")
+        else:
+            self.operacion.append(element)
+
+
+
+
+
